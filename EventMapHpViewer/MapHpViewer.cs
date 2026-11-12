@@ -16,7 +16,7 @@ namespace EventMapHpViewer
     public class MapHpViewer : IPlugin, ITool
     {
         internal const string title = "MapHPViewer";
-        internal const string version = "4.1.0";
+        internal const string version = "4.2.0";
         private ToolViewModel toolVm;
 
         public void Initialize()
