@@ -1,6 +1,6 @@
 ﻿namespace EventMapHpViewer.Models.Raw
 {
-    public class mapinfo
+    public class MapInfo
     {
         public member_mapinfo[] api_map_info { get; set; }
     }

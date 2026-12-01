@@ -51,7 +51,7 @@ namespace EventMapHpViewer.Models
                 .AddTo(this.compositeDisposable);
 
             proxy.api_get_member_mapinfo
-                .TryParse<mapinfo>()
+                .TryParse<Raw.MapInfo>()
                 .Subscribe(m =>
                 {
                     this.Maps.MapList = this.CreateMapList(m.Data.api_map_info);
