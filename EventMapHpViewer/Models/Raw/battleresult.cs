@@ -1,6 +1,6 @@
 ﻿namespace EventMapHpViewer.Models.Raw
 {
-    public class battleresult
+    public class BattleResult
     {
         public battleresult_eventmap_result api_eventmap_result { get; set; }
     }
