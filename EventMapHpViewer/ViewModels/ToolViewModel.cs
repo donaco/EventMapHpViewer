@@ -1,8 +1,8 @@
 ﻿using System.Linq;
 using EventMapHpViewer.Models;
 using Grabacr07.KanColleWrapper;
-using MetroTrilithon.Lifetime;
-using MetroTrilithon.Mvvm;
+using Kcv.EventMap.Lifetime;
+using Kcv.EventMap.Mvvm;
 using System.Collections.Generic;
 using Grabacr07.KanColleWrapper.Models;
 using System;

@@ -1,4 +1,4 @@
-﻿using MetroTrilithon.Serialization;
+﻿using Kcv.EventMap.Settings;
 using System;
 using System.IO;
 using System.Runtime.CompilerServices;

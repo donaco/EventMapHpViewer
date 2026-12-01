@@ -5,11 +5,11 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using MetroTrilithon.Mvvm;
+using Kcv.EventMap.Mvvm;
 
 namespace EventMapHpViewer.Models.Settings
 {
-    class BossSettingsWrapper: MetroTrilithon.Mvvm.Notifier
+    class BossSettingsWrapper: Kcv.EventMap.Mvvm.Notifier
     {
         private ObservableCollection<BossSetting> _List;
         public ObservableCollection<BossSetting> List

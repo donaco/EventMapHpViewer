@@ -6,15 +6,15 @@ using System.Reactive.Linq;
 using EventMapHpViewer.Models.Raw;
 using Grabacr07.KanColleWrapper;
 using Grabacr07.KanColleWrapper.Models;
-using MetroTrilithon.Lifetime;
-using MetroTrilithon.Mvvm;
+using Kcv.EventMap.Lifetime;
+using Kcv.EventMap.Mvvm;
 using Newtonsoft.Json.Linq;
 
 namespace EventMapHpViewer.Models
 {
-    public class MapInfoProxy : MetroTrilithon.Mvvm.Notifier, IDisposable
+    public class MapInfoProxy : Kcv.EventMap.Mvvm.Notifier, IDisposable
     {
-        private readonly MetroTrilithon.Lifetime.CompositeDisposable compositeDisposable = new MetroTrilithon.Lifetime.CompositeDisposable();
+        private readonly Kcv.EventMap.Lifetime.CompositeDisposable compositeDisposable = new Kcv.EventMap.Lifetime.CompositeDisposable();
 
         /// <summary>
         /// battleresult 処理でゲージHPを更新した後に発生します。

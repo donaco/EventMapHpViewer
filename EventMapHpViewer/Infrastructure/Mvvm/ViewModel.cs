@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using MetroTrilithon.Lifetime;
+using Kcv.EventMap.Lifetime;
 
-namespace MetroTrilithon.Mvvm
+namespace Kcv.EventMap.Mvvm
 {
     public class ViewModel : Notifier, IDisposableHolder
     {

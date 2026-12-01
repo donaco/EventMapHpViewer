@@ -1,4 +1,4 @@
-// MetroTrilithon.Serialization の内製化 (Phase 1)
+﻿// MetroTrilithon.Serialization の内製化 (Phase 1)
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -9,7 +9,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Xaml;
 
-namespace MetroTrilithon.Serialization
+namespace Kcv.EventMap.Settings
 {
     public interface ISerializationProvider
     {
@@ -168,9 +168,11 @@ namespace MetroTrilithon.Serialization
         public SerializableProperty(string key, ISerializationProvider provider, T defaultValue) : base(key, provider, defaultValue) { }
     }
 
+    [SettingsGroupName("MetroTrilithon.Serialization.ApplicationSettingsProvider")]
     public class ApplicationSettingsProvider : ApplicationSettingsBase, ISerializationProvider
     {
-        public static ISerializationProvider Default { get; } = new ApplicationSettingsProvider(typeof(ApplicationSettingsProvider).FullName + "." + nameof(Default));
+        // 既存の設定キーを維持します。
+        public static ISerializationProvider Default { get; } = new ApplicationSettingsProvider("MetroTrilithon.Serialization.ApplicationSettingsProvider.Default");
 
         public bool IsLoaded { get; private set; }
 

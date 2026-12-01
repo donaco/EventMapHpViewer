@@ -2,7 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 
-namespace MetroTrilithon.Lifetime
+namespace Kcv.EventMap.Lifetime
 {
     // MetroTrilithon.Lifetime の内製化
     public interface IDisposableHolder : IDisposable
