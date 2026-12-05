@@ -1,5 +1,8 @@
-﻿using System.ComponentModel.Composition;
+﻿using System;
+using System.ComponentModel.Composition;
+using System.Windows;
 using EventMapHpViewer.Models;
+using EventMapHpViewer.Models.Settings;
 using EventMapHpViewer.ViewModels;
 using EventMapHpViewer.Views;
 using Grabacr07.KanColleViewer.Composition;
@@ -21,6 +24,16 @@ namespace EventMapHpViewer
 
         public void Initialize()
         {
+            try
+            {
+                MapHpSettings.Load();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"MapHPViewer の設定の読み込みまたは移行に失敗しました。設定ファイルを確認してください。\n\n{ex.Message}",
+                    title, MessageBoxButton.OK, MessageBoxImage.Error);
+                throw;
+            }
             this.toolVm = new ToolViewModel(new MapInfoProxy());
         }
 

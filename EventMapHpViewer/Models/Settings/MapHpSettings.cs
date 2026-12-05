@@ -7,11 +7,17 @@ namespace EventMapHpViewer.Models.Settings
 {
     static class MapHpSettings
     {
-        public static readonly string RoamingFilePath = Path.Combine(
+        private static readonly string LegacyFilePath = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
             "cat-ears.net", "MapHPViewer", "Settings.xaml");
 
-        private static readonly ISerializationProvider roamingProvider = new FileSettingsProvider(RoamingFilePath);
+        private static readonly string LocalFilePath = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "grabacr.net", "KanColleViewer", "Plugins", "MapHPViewer", "Settings.xaml");
+
+        private static readonly ISerializationProvider roamingProvider = new FileSettingsProvider(LocalFilePath, LegacyFilePath);
+
+        public static void Load() => roamingProvider.Load();
 
         #region BossHpSettings
 

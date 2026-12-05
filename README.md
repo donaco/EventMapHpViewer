@@ -14,6 +14,11 @@ KanColleViewer で、攻略中マップのHPと最低必要撃破回数を一覧
 * KanColleViewer 5.0.0 以降が必要です
 * `EventMapHpViewer.dll` を KanColleViewer の `Plugins` ディレクトリに放り込んで下さい
 
+### 設定ファイル
+* 設定は `%LOCALAPPDATA%\grabacr.net\KanColleViewer\Plugins\MapHPViewer\Settings.xaml` に保存します。
+* 新しい保存先に設定がない場合、旧 `%APPDATA%\cat-ears.net\MapHPViewer\Settings.xaml` を読み込んで移行します。旧ファイルは自動削除しません。
+* 移行結果を確認した後、本体の「旧Verのデータを削除する」で旧 `%APPDATA%\cat-ears.net\MapHPViewer` フォルダーとその中のすべてのデータを削除できます。旧設定ファイルがあり、新しい設定ファイルがない場合は削除を中止します。
+* 新しい設定を削除すると、旧ファイルが残っている場合は次回起動時に再び移行されます。
 
 ### ライセンス
 

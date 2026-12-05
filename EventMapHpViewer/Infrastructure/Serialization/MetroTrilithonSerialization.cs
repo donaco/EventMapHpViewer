@@ -235,12 +235,17 @@ namespace Kcv.EventMap.Settings
     public class FileSettingsProvider : ISerializationProvider
     {
         private readonly string _path;
+        private readonly string _legacyPath;
         private readonly object _sync = new object();
         private SortedDictionary<string, object> _settings = new SortedDictionary<string, object>();
 
         public bool IsLoaded { get; private set; }
 
-        public FileSettingsProvider(string path) { this._path = path; }
+        public FileSettingsProvider(string path, string legacyPath = null)
+        {
+            this._path = path;
+            this._legacyPath = legacyPath;
+        }
 
         public void SetValue<T>(string key, T value)
         {
@@ -267,37 +272,85 @@ namespace Kcv.EventMap.Settings
 
         public void Save()
         {
-            if (this._settings.Count == 0) return;
-            var dir = Path.GetDirectoryName(this._path);
-            if (dir == null) throw new DirectoryNotFoundException();
-            if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
             lock (this._sync)
             {
-                using (var stream = new FileStream(this._path, FileMode.Create, FileAccess.ReadWrite))
+                if (this._settings.Count == 0) return;
+                this.SaveCore();
+            }
+        }
+
+        private void SaveCore()
+        {
+            var dir = Path.GetDirectoryName(this._path);
+            if (dir == null) throw new DirectoryNotFoundException();
+            Directory.CreateDirectory(dir);
+            var temporaryPath = Path.Combine(dir, Path.GetRandomFileName());
+            try
+            {
+                using (var stream = new FileStream(temporaryPath, FileMode.CreateNew, FileAccess.Write))
+                {
                     XamlServices.Save(stream, this._settings);
+                    stream.Flush(true);
+                }
+
+                if (File.Exists(this._path))
+                    File.Replace(temporaryPath, this._path, null);
+                else
+                    File.Move(temporaryPath, this._path);
+            }
+            finally
+            {
+                if (File.Exists(temporaryPath)) File.Delete(temporaryPath);
+            }
+        }
+
+        private static bool TryReadSettings(string path, out SortedDictionary<string, object> settings)
+        {
+            FileStream stream;
+            try
+            {
+                stream = new FileStream(path, FileMode.Open, FileAccess.Read);
+            }
+            catch (FileNotFoundException)
+            {
+                settings = null;
+                return false;
+            }
+            catch (DirectoryNotFoundException)
+            {
+                settings = null;
+                return false;
+            }
+
+            using (stream)
+            {
+                var source = XamlServices.Load(stream) as IDictionary<string, object>
+                    ?? throw new InvalidDataException($"設定ファイルの形式が不正です: {path}");
+                settings = new SortedDictionary<string, object>(source);
+                return true;
             }
         }
 
         public void Load()
         {
-            if (File.Exists(this._path))
+            lock (this._sync)
             {
-                using (var stream = new FileStream(this._path, FileMode.Open, FileAccess.Read))
+                if (this.IsLoaded) return;
+                if (TryReadSettings(this._path, out var settings))
                 {
-                    lock (this._sync)
-                    {
-                        var source = XamlServices.Load(stream) as IDictionary<string, object>;
-                        this._settings = source == null
-                            ? new SortedDictionary<string, object>()
-                            : new SortedDictionary<string, object>(source);
-                    }
+                    this._settings = settings;
                 }
+                else if (this._legacyPath != null && TryReadSettings(this._legacyPath, out settings))
+                {
+                    this._settings = settings;
+                    this.SaveCore();
+                }
+                else
+                {
+                    this._settings = new SortedDictionary<string, object>();
+                }
+                this.IsLoaded = true;
             }
-            else
-            {
-                lock (this._sync) this._settings = new SortedDictionary<string, object>();
-            }
-            this.IsLoaded = true;
         }
 
         event EventHandler ISerializationProvider.Reloaded { add { } remove { } }
