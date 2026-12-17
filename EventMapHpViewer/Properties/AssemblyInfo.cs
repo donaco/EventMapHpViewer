@@ -43,4 +43,12 @@ using System.Windows;
 // すべての値を指定するか、下のように '*' を使ってビルドおよびリビジョン番号を 
 // 既定値にすることができます:
 // [assembly: AssemblyVersion("1.0.*")]
-[assembly: AssemblyVersion("4.2.2")]
+[assembly: AssemblyVersion(EventMapHpViewer.PluginVersion.Value)]
+
+namespace EventMapHpViewer
+{
+    internal static class PluginVersion
+    {
+        public const string Value = "4.2.2";
+    }
+}
