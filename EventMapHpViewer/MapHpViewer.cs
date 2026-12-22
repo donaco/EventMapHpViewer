@@ -6,6 +6,7 @@ using EventMapHpViewer.Models.Settings;
 using EventMapHpViewer.ViewModels;
 using EventMapHpViewer.Views;
 using Grabacr07.KanColleViewer.Composition;
+using Grabacr07.KanColleViewer.Controls.Globalization;
 
 namespace EventMapHpViewer
 {
@@ -30,7 +31,7 @@ namespace EventMapHpViewer
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"MapHPViewer の設定の読み込みまたは移行に失敗しました。設定ファイルを確認してください。\n\n{ex.Message}",
+                MessageBox.Show(string.Format(ResourceService.Current["EventMap_SettingsLoadFailed"], ex.Message),
                     title, MessageBoxButton.OK, MessageBoxImage.Error);
                 throw;
             }

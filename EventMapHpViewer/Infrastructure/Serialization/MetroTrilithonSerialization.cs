@@ -8,6 +8,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Xaml;
+using Grabacr07.KanColleViewer.Controls.Globalization;
 
 namespace Kcv.EventMap.Settings
 {
@@ -325,7 +326,7 @@ namespace Kcv.EventMap.Settings
             using (stream)
             {
                 var source = XamlServices.Load(stream) as IDictionary<string, object>
-                    ?? throw new InvalidDataException($"設定ファイルの形式が不正です: {path}");
+                    ?? throw new InvalidDataException(string.Format(ResourceService.Current["EventMap_InvalidSettings"], path));
                 settings = new SortedDictionary<string, object>(source);
                 return true;
             }

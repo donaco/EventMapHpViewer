@@ -1,5 +1,6 @@
 ﻿using System.Globalization;
 using System.Windows.Controls;
+using Grabacr07.KanColleViewer.Controls.Globalization;
 
 namespace EventMapHpViewer.Views.Controls
 {
@@ -18,22 +19,22 @@ namespace EventMapHpViewer.Views.Controls
             {
                 return this.AllowsEmpty
                     ? new ValidationResult(true, null)
-                    : new ValidationResult(false, "値を入力してください。");
+                    : new ValidationResult(false, ResourceService.Current["EventMap_ValueRequired"]);
             }
 
             if (!int.TryParse(str, NumberStyles.Integer, cultureInfo, out var number))
             {
-                return new ValidationResult(false, "数値を入力してください。");
+                return new ValidationResult(false, ResourceService.Current["EventMap_NumberRequired"]);
             }
 
             if (this.Min.HasValue && number < this.Min.Value)
             {
-                return new ValidationResult(false, $"{this.Min} 以上の数値を入力してください。");
+                return new ValidationResult(false, string.Format(ResourceService.Current["EventMap_MinValue"], this.Min.Value));
             }
 
             if (this.Max.HasValue && number > this.Max.Value)
             {
-                return new ValidationResult(false, $"{this.Max} 以下の数値を入力してください。");
+                return new ValidationResult(false, string.Format(ResourceService.Current["EventMap_MaxValue"], this.Max.Value));
             }
 
             return new ValidationResult(true, null);

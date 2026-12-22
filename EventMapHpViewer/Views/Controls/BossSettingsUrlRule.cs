@@ -5,6 +5,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Controls;
 using EventMapHpViewer.Models.Settings;
+using Grabacr07.KanColleViewer.Controls.Globalization;
 
 namespace EventMapHpViewer.Views.Controls
 {
@@ -19,7 +20,7 @@ namespace EventMapHpViewer.Views.Controls
             {
                 return this.AllowsEmpty
                     ? new ValidationResult(true, null)
-                    : new ValidationResult(false, "値を入力してください。");
+                    : new ValidationResult(false, ResourceService.Current["EventMap_ValueRequired"]);
             }
 
             var url = RemoteSettingsClient.BuildBossSettingsUrl(urlAsString, 0, 0, 0);
@@ -30,7 +31,7 @@ namespace EventMapHpViewer.Views.Controls
             }
             else
             {
-                return new ValidationResult(false, "URL 形式を入力して下さい。");
+                return new ValidationResult(false, ResourceService.Current["EventMap_UrlRequired"]);
             }
         }
     }

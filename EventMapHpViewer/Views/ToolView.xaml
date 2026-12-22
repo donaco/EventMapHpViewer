@@ -8,6 +8,7 @@
              xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
              xmlns:kanColleWrapper="clr-namespace:Grabacr07.KanColleWrapper;assembly=KanColleWrapper"
              xmlns:metro2="clr-namespace:Kcv.Controls;assembly=KanColleViewer.Controls"
+             xmlns:globalization="clr-namespace:Grabacr07.KanColleViewer.Controls.Globalization;assembly=KanColleViewer.Controls"
              Background="{DynamicResource ThemeBrushKey}"
              Foreground="{DynamicResource ActiveForegroundBrushKey}"
              mc:Ignorable="d" 
@@ -40,65 +41,46 @@
             <Border Grid.Row="0"
                     BorderThickness="0,0,0,1"
                     BorderBrush="{DynamicResource ActiveBorderBrushKey}">
-                <TextBlock Text="攻略中マップ　/"
-                           Style="{DynamicResource HeaderTextStyleKey}"
-                           Margin="10,4,0,0"
-                           Height="30"
-                           Padding="0"/>
-            </Border>
-            <!-- 輸送力 表示 -->
-            <Border Grid.Row="0"
-                   Margin="100,-8,0,0"
-                   VerticalAlignment="Center"
-                   HorizontalAlignment="Left">
-                <StackPanel Orientation="Horizontal"
-                    Margin="5,0">
-                    <TextBlock Text="艦隊の輸送力"
-                               Style="{DynamicResource EmphaticTextStyleKey}"
-                               FontSize="12"/>
-                    <StackPanel Margin="8,-2,0,0"
-                                Orientation="Horizontal">
-                        <TextBlock>
-                <Run Text="S:"
-                     Style="{DynamicResource DefaultTextElementStyleKey}"/>
-                <Run Text="{Binding TransportCapacity.S, Mode=OneWay}"
-                     Style="{DynamicResource EmphaticTextElementStyleKey}"/>
+                <WrapPanel Margin="5,4,0,4">
+                    <TextBlock Text="{Binding [EventMap_ActiveMaps], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
+                               Style="{DynamicResource HeaderTextStyleKey}"
+                               VerticalAlignment="Center"
+                               Margin="5,0,12,0"/>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                        <TextBlock Text="{Binding [EventMap_TransportCapacity], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
+                                   Style="{DynamicResource EmphaticTextStyleKey}"
+                                   FontSize="12"/>
+                        <TextBlock Margin="8,0,0,0">
+                            <Run Text="S:" Style="{DynamicResource DefaultTextElementStyleKey}"/>
+                            <Run Text="{Binding TransportCapacity.S, Mode=OneWay}" Style="{DynamicResource EmphaticTextElementStyleKey}"/>
                         </TextBlock>
                         <TextBlock Margin="8,0,0,0">
-                <Run Text="A:"
-                     Style="{DynamicResource DefaultTextElementStyleKey}"/>
-                <Run Text="{Binding TransportCapacity.A, Mode=OneWay}"
-                     Style="{DynamicResource EmphaticTextElementStyleKey}"/>
+                            <Run Text="A:" Style="{DynamicResource DefaultTextElementStyleKey}"/>
+                            <Run Text="{Binding TransportCapacity.A, Mode=OneWay}" Style="{DynamicResource EmphaticTextElementStyleKey}"/>
                         </TextBlock>
                     </StackPanel>
-                </StackPanel>
+                    <Border Margin="0,2">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsPopupMode}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <metro2:CallMethodButton Content="{Binding [Counter_OpenWindow], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
+                                                 MethodName="OpenPopupWindow"
+                                                 Padding="8,4"/>
+                    </Border>
+                </WrapPanel>
             </Border>
-            <!-- 別ウィンドウ表示 -->
-                <Border Grid.Row="0"
-                    Margin="0,-12,0,0"
-                    HorizontalAlignment="Right">
-                <Border.Style>
-                    <Style TargetType="Border">
-                        <Setter Property="Visibility" Value="Visible"/>
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding IsPopupMode}" Value="True">
-                                <Setter Property="Visibility" Value="Collapsed"/>
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </Border.Style>
-
-    <metro2:CallMethodButton Content="別ウィンドウで表示"
-                             MethodName="OpenPopupWindow"
-                             Width="120"
-                             Height="30" />
-</Border>
 
           
             <Border Grid.Row="1"
                     BorderThickness="0,0,0,1"
                     BorderBrush="{DynamicResource ActiveBorderBrushKey}">
-                <TextBlock Text="No Map"
+                <TextBlock Text="{Binding [EventMap_NoMap], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
                            VerticalAlignment="Center"
                            Visibility="{Binding IsNoMap, Converter={StaticResource TrueToVisibleConverter}, ConverterParameter=Visible:Collapsed}"
                            Margin="20"
@@ -213,11 +195,11 @@
                                                     <Setter.Value>
                                                         <ControlTemplate>
                                                             <TextBlock>
-                                                                <Run Text="後"
+                                                                <Run Text="{Binding [EventMap_RemainingPrefix], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
                                                                      Style="{DynamicResource DefaultTextElementStyleKey}"/>
                                                                 <Run Text="{Binding RemainingCountMin}"
                                                                      Style="{DynamicResource EmphaticTextElementStyleKey}"/>
-                                                                <Run Text="回"
+                                                                <Run Text="{Binding [EventMap_RemainingSuffix], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
                                                                      Style="{DynamicResource DefaultTextElementStyleKey}"/>
                                                             </TextBlock>
                                                         </ControlTemplate>
@@ -229,7 +211,7 @@
                                                             <Setter.Value>
                                                                 <ControlTemplate>
                                                                     <TextBlock>
-                                                                        <Run Text="後"
+                                                                        <Run Text="{Binding [EventMap_RemainingPrefix], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
                                                                              Style="{DynamicResource DefaultTextElementStyleKey}"/>
                                                                         <Run Text="{Binding RemainingCountMin}"
                                                                              Style="{DynamicResource EmphaticTextElementStyleKey}"/>
@@ -237,7 +219,7 @@
                                                                              Style="{DynamicResource DefaultTextElementStyleKey}"/>
                                                                         <Run Text="{Binding RemainingCountMax}"
                                                                              Style="{DynamicResource EmphaticTextElementStyleKey}"/>
-                                                                        <Run Text="回"
+                                                                        <Run Text="{Binding [EventMap_RemainingSuffix], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
                                                                              Style="{DynamicResource DefaultTextElementStyleKey}"/>
                                                                     </TextBlock>
                                                                 </ControlTemplate>
@@ -250,19 +232,21 @@
                                                                 <ControlTemplate>
                                                                     <StackPanel>
                                                                         <TextBlock TextAlignment="Right">
-                                                                            <Run Text="S: 後"
+                                                                            <Run Text="S: " xml:space="preserve" Style="{DynamicResource DefaultTextElementStyleKey}"/>
+                                                                            <Run Text="{Binding [EventMap_RemainingPrefix], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
                                                                                  Style="{DynamicResource DefaultTextElementStyleKey}"/>
                                                                             <Run Text="{Binding RemainingCountTransportS}"
                                                                                  Style="{DynamicResource EmphaticTextElementStyleKey}"/>
-                                                                            <Run Text="回"
+                                                                            <Run Text="{Binding [EventMap_RemainingSuffix], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
                                                                                  Style="{DynamicResource DefaultTextElementStyleKey}"/>
                                                                         </TextBlock>
                                                                         <TextBlock TextAlignment="Right">
-                                                                            <Run Text="A: 後"
+                                                                            <Run Text="A: " xml:space="preserve" Style="{DynamicResource DefaultTextElementStyleKey}"/>
+                                                                            <Run Text="{Binding [EventMap_RemainingPrefix], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
                                                                                  Style="{DynamicResource DefaultTextElementStyleKey}"/>
                                                                             <Run Text="{Binding RemainingCountMin}"
                                                                                  Style="{DynamicResource EmphaticTextElementStyleKey}"/>
-                                                                            <Run Text="回"
+                                                                            <Run Text="{Binding [EventMap_RemainingSuffix], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
                                                                                  Style="{DynamicResource DefaultTextElementStyleKey}"/>
                                                                         </TextBlock>
                                                                     </StackPanel>
@@ -283,7 +267,7 @@
                                                Margin="3,0,7,0"
                                                Visibility="{Binding IsLoading, Converter={StaticResource TrueToVisibleConverter}, ConverterParameter=Visible:Collapsed}"
                                                Style="{DynamicResource DefaultTextStyleKey}"
-                                               Text="読込中"/>
+                                               Text="{Binding [EventMap_Loading], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"/>
 
                                     <TextBlock Grid.Column="4"
                                                Grid.Row="0"
@@ -293,7 +277,7 @@
                                                Margin="3,0,7,0"
                                                Visibility="{Binding IsUnSupportedVisibility}"
                                                Style="{DynamicResource DefaultTextStyleKey}"
-                                               Text="未対応"/>
+                                               Text="{Binding [EventMap_Unsupported], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"/>
 
                                     <TextBlock Grid.Column="4"
                                                Grid.Row="0"
@@ -303,7 +287,7 @@
                                                Margin="3,0,7,0"
                                                Visibility="{Binding IsInfinityVisibility}"
                                                Style="{DynamicResource DefaultTextStyleKey}"
-                                               Text="無限"/>
+                                               Text="{Binding [EventMap_Infinite], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"/>
 
 
                                     <Grid x:Name="UnselectedIndicator"
@@ -323,7 +307,8 @@
                                         </Grid.Style>
                                         <Border Background="{DynamicResource ThemeBrushKey}"
                                                 Margin="0" />
-                                        <TextBlock Text="難易度を選択してください"
+                                        <TextBlock Text="{Binding [EventMap_SelectDifficulty], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
+                                                   TextWrapping="Wrap"
                                                    VerticalAlignment="Center"
                                                    HorizontalAlignment="Center" />
                                     </Grid>
@@ -340,8 +325,8 @@
                        Style="{DynamicResource DefaultTextStyleKey}"
                        TextWrapping="WrapWithOverflow"
                        Margin="5,10,0,0">
-                ※出撃(海域選択)画面を開いた際に更新されます。<LineBreak/>
-                ※イベントマップのHPは、ボス旗艦のHPを削ると連動して減少します。<LineBreak/>
+                <Run Text="{Binding [EventMap_NoteUpdate], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"/><LineBreak/>
+                <Run Text="{Binding [EventMap_NoteHp], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"/><LineBreak/>
             </TextBlock>
 
 
