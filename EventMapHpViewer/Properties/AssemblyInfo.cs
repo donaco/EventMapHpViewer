@@ -51,6 +51,6 @@ namespace EventMapHpViewer
 {
     internal static class PluginVersion
     {
-        public const string Value = "4.2.2";
+        public const string Value = "4.2.3";
     }
 }
