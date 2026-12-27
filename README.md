@@ -43,17 +43,17 @@ EventMapHpViewer が参照するプロジェクトおよび NuGet パッケー�
 * **ライセンス :** The MIT License (MIT)
 * **ライセンス全文 :** [The MIT License](https://licenses.nuget.org/MIT)
 
-#### [Microsoft.Xaml.Behaviors.Wpf](https://www.nuget.org/packages/Microsoft.Xaml.Behaviors.Wpf/1.1.142)
+#### [Microsoft.Xaml.Behaviors.Wpf](https://www.nuget.org/packages/Microsoft.Xaml.Behaviors.Wpf/1.1.161)
 
 * **ライセンス :** The MIT License (MIT)
 * **ライセンス全文 :** [The MIT License](https://licenses.nuget.org/MIT)
 
-#### [System.ComponentModel.Composition](https://www.nuget.org/packages/System.ComponentModel.Composition/9.0.0)
+#### [System.ComponentModel.Composition](https://www.nuget.org/packages/System.ComponentModel.Composition/11.0.1)
 
 * **ライセンス :** The MIT License (MIT)
 * **ライセンス全文 :** [The MIT License](https://licenses.nuget.org/MIT)
 
-#### [System.Reactive](https://www.nuget.org/packages/System.Reactive/6.1.0)
+#### [System.Reactive](https://www.nuget.org/packages/System.Reactive/7.0.0)
 
 * **ライセンス :** The MIT License (MIT)
 * **ライセンス全文 :** [The MIT License](https://licenses.nuget.org/MIT)
