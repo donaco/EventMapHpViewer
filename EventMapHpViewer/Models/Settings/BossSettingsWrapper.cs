@@ -1,6 +1,5 @@
 ﻿using Newtonsoft.Json;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
@@ -43,18 +42,6 @@ namespace EventMapHpViewer.Models.Settings
             {
                 this.List = new ObservableCollection<BossSetting>();
             }
-        }
-
-        public static IEnumerable<BossSetting> Parse(IEnumerable<Raw.map_exboss> source)
-        {
-            return source.Select(x => new BossSetting
-            {
-                MapId = x.mapid,
-                Rank = x.rank,
-                GaugeNum = x.gauge,
-                BossHP = x.maxhp,
-                IsLast = x.last,
-            });
         }
 
         public static BossSettingsWrapper FromSettings
