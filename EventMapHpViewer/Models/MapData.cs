@@ -11,7 +11,7 @@ namespace EventMapHpViewer.Models
 {
     public class MapData
     {
-        private readonly RemoteSettingsClient client = new RemoteSettingsClient();
+        private static readonly RemoteSettingsClient client = new RemoteSettingsClient();
         public int Id { get; set; }
         public int IsCleared { get; set; }
         public int DefeatCount { get; set; }

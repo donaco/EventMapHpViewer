@@ -97,18 +97,19 @@ namespace EventMapHpViewer.ViewModels
                 {
                     if (x.Data.api_event_id == 9)
                     {
-                        this.fixedTransportCapacity = true;
+                        Application.Current.Dispatcher.BeginInvoke(new Action(() => this.fixedTransportCapacity = true));
                     }
                 })
                 .AddTo(this.CompositeDisposable);
             KanColleClient.Current.Proxy.api_port
                 .Subscribe(_ =>
                 {
-                    if (fixedTransportCapacity)
+                    // 母港データの更新後に、揚陸時の固定を解除して再計算する。
+                    Application.Current.Dispatcher.BeginInvoke(new Action(() =>
                     {
                         this.fixedTransportCapacity = false;
-                    }
-                    this.UpdateTransportCapacity();
+                        this.UpdateTransportCapacity();
+                    }));
                 })
                 .AddTo(this.CompositeDisposable);
         }

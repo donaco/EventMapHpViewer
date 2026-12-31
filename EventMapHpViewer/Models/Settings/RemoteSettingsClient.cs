@@ -19,7 +19,7 @@ namespace EventMapHpViewer.Models.Settings
     {
         private static readonly Lazy<HttpClient> client = new Lazy<HttpClient>(CreateHttpClient);
 
-        private readonly SemaphoreSlim updateSemaphore = new SemaphoreSlim(1, 1);
+        private readonly ConcurrentDictionary<string, SemaphoreSlim> updateSemaphores = new ConcurrentDictionary<string, SemaphoreSlim>();
 
         private readonly ConcurrentDictionary<string, DateTimeOffset> lastModified;
 
@@ -54,7 +54,8 @@ namespace EventMapHpViewer.Models.Settings
         public async Task<T> GetSettings<T>(string url)
             where T : class
         {
-            await this.updateSemaphore.WaitAsync().ConfigureAwait(false);
+            var updateSemaphore = this.updateSemaphores.GetOrAdd(url, _ => new SemaphoreSlim(1, 1));
+            await updateSemaphore.WaitAsync().ConfigureAwait(false);
             try
             {
                 var lm = this.lastModified.GetOrAdd(url, DateTimeOffset.MinValue);
@@ -101,7 +102,7 @@ namespace EventMapHpViewer.Models.Settings
             }
             finally
             {
-                this.updateSemaphore.Release();
+                updateSemaphore.Release();
             }
         }
 
