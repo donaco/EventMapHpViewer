@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net;
-using System.Net.Http;
 using System.Threading.Tasks;
 using EventMapHpViewer.Models.Settings;
 using Grabacr07.KanColleWrapper;
@@ -11,7 +9,6 @@ namespace EventMapHpViewer.Models
 {
     public class MapData
     {
-        private static readonly RemoteSettingsClient client = new RemoteSettingsClient();
         public int Id { get; set; }
         public int IsCleared { get; set; }
         public int DefeatCount { get; set; }
@@ -57,63 +54,37 @@ namespace EventMapHpViewer.Models
         /// <summary>
         /// 残回数。輸送の場合はA勝利の残回数。
         /// </summary>
-        public async Task<RemainingCount> GetRemainingCount()
+        public Task<RemainingCount> GetRemainingCount()
         {
-            if (this.IsCleared == 1) return RemainingCount.Zero;
+            if (this.IsCleared == 1) return Task.FromResult(RemainingCount.Zero);
 
             // 輸送ゲージ：RequiredDefeatCount の有無に関わらず先に判定し、EventmapのNowMapHpを使用する
             // （api_required_defeat_count が輸送量上限として設定されるケースがあるため）
             if (this.GaugeType == GaugeType.Transport)
             {
                 var nowHp = this.Eventmap?.NowMapHp ?? this.Current;
-                if (nowHp == null) return null;
-                if (nowHp <= 0) return RemainingCount.Zero;
+                if (nowHp == null) return Task.FromResult<RemainingCount>(null);
+                if (nowHp <= 0) return Task.FromResult(RemainingCount.Zero);
 
                 var capacity = KanColleClient.Current.Homeport.Organization.TransportationCapacity();
-                if (capacity.A <= 0) return RemainingCount.MaxValue;  //ゲージ減らない
-                return new RemainingCount((int)Math.Ceiling((decimal)nowHp.Value / capacity.A));
+                if (capacity.A <= 0) return Task.FromResult(RemainingCount.MaxValue);  //ゲージ減らない
+                return Task.FromResult(new RemainingCount((int)Math.Ceiling((decimal)nowHp.Value / capacity.A)));
             }
 
-            if (!this.Current.HasValue) return null;    //難易度切り替え直後
+            if (!this.Current.HasValue) return Task.FromResult<RemainingCount>(null);    //難易度切り替え直後
 
-            if (this.RequiredDefeatCount > 0) return new RemainingCount(this.Current.Value);    //ゲージ有り通常海域
+            if (this.RequiredDefeatCount > 0) return Task.FromResult(new RemainingCount(this.Current.Value));    //ゲージ有り通常海域
 
-            if (this.Eventmap == null) return new RemainingCount(1);    //ゲージ無し通常海域
+            if (this.Eventmap == null) return Task.FromResult(new RemainingCount(1));    //ゲージ無し通常海域
 
-            if (this.Eventmap.SelectedRank == 0) return null; //難易度未選択
+            if (this.Eventmap.SelectedRank == 0) return Task.FromResult<RemainingCount>(null); //難易度未選択
 
-            if (MapHpSettings.UseLocalBossSettings)
-            {
-                var settings = BossSettingsWrapper.FromSettings.List
-                    .Where(x => x.MapId == this.Id)
-                    .Where(x => x.Rank == (int)this.Eventmap.SelectedRank)
-                    .Where(x => x.GaugeNum == this.GaugeNum)
-                    .ToArray();
-                if (settings.Any())
-                    return this.CalculateRemainingCount(settings);
-            }
-            else
-            {
-                var remoteBossData = await client.GetSettings<Raw.map_exboss[]>(
-                    RemoteSettingsClient.BuildBossSettingsUrl(
-                        MapHpSettings.RemoteBossSettingsUrl,
-                        this.Id,
-                        (int)this.Eventmap.SelectedRank,
-                        this.GaugeNum ?? 0));  // GaugeNum がない場合 0 とみなす(リモート設定は空にしても 0 になるので)
-
-                if (remoteBossData == null)
-                    return null;
-
-                if (!remoteBossData.Any(x => x.last))
-                    return null;
-
-                if(!remoteBossData.Any(x => !x.last))
-                    return null;
-
-                return this.CalculateRemainingCount(BossSettingsWrapper.Parse(remoteBossData));   //イベント海域(リモートデータ)
-            }
-
-            return null;  //未対応
+            var settings = BossSettingsWrapper.FromSettings.List
+                .Where(x => x.MapId == this.Id)
+                .Where(x => x.Rank == (int)this.Eventmap.SelectedRank)
+                .Where(x => x.GaugeNum == this.GaugeNum)
+                .ToArray();
+            return Task.FromResult(settings.Any() ? this.CalculateRemainingCount(settings) : null);
         }
 
         private RemainingCount CalculateRemainingCount(IEnumerable<BossSetting> settings)

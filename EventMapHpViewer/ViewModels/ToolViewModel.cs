@@ -74,7 +74,6 @@ namespace EventMapHpViewer.ViewModels
                 .Subscribe(nameof(KanColleClient.IsStarted), Initialize, false)
                 .AddTo(this.CompositeDisposable);
 
-            MapHpSettings.UseLocalBossSettings.Subscribe(_ => this.UpdateRemainingCount()).AddTo(this.CompositeDisposable);
             MapHpSettings.BossSettings.Subscribe(_ => this.UpdateRemainingCount()).AddTo(this.CompositeDisposable);
 
             // battleresult でゲージHP更新後、既存 MapViewModel の残回数を再計算する
