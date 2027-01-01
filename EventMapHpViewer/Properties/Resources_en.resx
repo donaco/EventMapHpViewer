@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="EventMap_Description" xml:space="preserve"><value>Displays map HP.</value></data>
+  <data name="EventMap_Title" xml:space="preserve"><value>Maps</value></data>
+  <data name="EventMap_ActiveMaps" xml:space="preserve"><value>Active maps /</value></data>
+  <data name="EventMap_TransportCapacity" xml:space="preserve"><value>Fleet transport capacity</value></data>
+  <data name="EventMap_NoMap" xml:space="preserve"><value>No maps</value></data>
+  <data name="EventMap_RemainingPrefix" xml:space="preserve"><value>Remaining: </value></data>
+  <data name="EventMap_RemainingSuffix" xml:space="preserve"><value></value></data>
+  <data name="EventMap_Loading" xml:space="preserve"><value>Loading</value></data>
+  <data name="EventMap_Unsupported" xml:space="preserve"><value>Unsupported</value></data>
+  <data name="EventMap_Infinite" xml:space="preserve"><value>Infinite</value></data>
+  <data name="EventMap_SelectDifficulty" xml:space="preserve"><value>Select a difficulty</value></data>
+  <data name="EventMap_NoteUpdate" xml:space="preserve"><value>Updated when you open the sortie map selection screen.</value></data>
+  <data name="EventMap_NoteHp" xml:space="preserve"><value>Event map HP decreases as the boss flagship takes damage.</value></data>
+  <data name="EventMap_SettingsLoadFailed" xml:space="preserve"><value>Could not load or migrate MapHPViewer settings. Check the settings file.&#xA;&#xA;{0}</value></data>
+  <data name="EventMap_InvalidSettings" xml:space="preserve"><value>Invalid settings file format: {0}</value></data>
+  <data name="Counter_OpenWindow" xml:space="preserve"><value>Open in a separate window</value></data>
+  <data name="Counter_TopMost" xml:space="preserve"><value>Always on top</value></data>
+  <data name="Counter_HostMissing" xml:space="preserve"><value>The KanColleViewer application assembly could not be found.</value></data>
+  <data name="Counter_TypeMissing" xml:space="preserve"><value>{0} could not be found.</value></data>
+  <data name="Counter_WindowSizeMissing" xml:space="preserve"><value>Could not determine the window size.</value></data>
+</root>

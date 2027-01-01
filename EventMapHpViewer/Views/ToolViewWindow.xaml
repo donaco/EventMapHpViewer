@@ -7,7 +7,7 @@
         xmlns:kcvc="http://schemes.grabacr.net/winfx/2015/kancolleviewer/controls"
 		xmlns:v="clr-namespace:EventMapHpViewer.Views"
 		xmlns:vm="clr-namespace:EventMapHpViewer.ViewModels"
-		xmlns:globalization="clr-namespace:Grabacr07.KanColleViewer.Controls.Globalization;assembly=KanColleViewer.Controls"
+		xmlns:globalization="clr-namespace:EventMapHpViewer.Globalization"
 		mc:Ignorable="d"
 		d:DataContext="{d:DesignInstance vm:ToolViewModel}"
 		Title="{Binding [EventMap_Title], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"

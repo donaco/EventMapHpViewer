@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="EventMap_Description" xml:space="preserve"><value>显示海域 HP。</value></data>
+  <data name="EventMap_Title" xml:space="preserve"><value>海域列表</value></data>
+  <data name="EventMap_ActiveMaps" xml:space="preserve"><value>攻略中海域 /</value></data>
+  <data name="EventMap_TransportCapacity" xml:space="preserve"><value>舰队运输能力</value></data>
+  <data name="EventMap_NoMap" xml:space="preserve"><value>没有海域</value></data>
+  <data name="EventMap_RemainingPrefix" xml:space="preserve"><value>剩余 </value></data>
+  <data name="EventMap_RemainingSuffix" xml:space="preserve"><value> 次</value></data>
+  <data name="EventMap_Loading" xml:space="preserve"><value>加载中</value></data>
+  <data name="EventMap_Unsupported" xml:space="preserve"><value>未支持</value></data>
+  <data name="EventMap_Infinite" xml:space="preserve"><value>无限</value></data>
+  <data name="EventMap_SelectDifficulty" xml:space="preserve"><value>请选择难度</value></data>
+  <data name="EventMap_NoteUpdate" xml:space="preserve"><value>※打开出击（海域选择）画面时更新。</value></data>
+  <data name="EventMap_NoteHp" xml:space="preserve"><value>※活动海域 HP 会随着首领旗舰受到伤害而减少。</value></data>
+  <data name="EventMap_SettingsLoadFailed" xml:space="preserve"><value>无法加载或迁移 MapHPViewer 设置。请检查设置文件。&#xA;&#xA;{0}</value></data>
+  <data name="EventMap_InvalidSettings" xml:space="preserve"><value>设置文件格式无效：{0}</value></data>
+  <data name="Counter_OpenWindow" xml:space="preserve"><value>在独立窗口中显示</value></data>
+  <data name="Counter_TopMost" xml:space="preserve"><value>始终置顶</value></data>
+  <data name="Counter_HostMissing" xml:space="preserve"><value>找不到 KanColleViewer 主程序集。</value></data>
+  <data name="Counter_TypeMissing" xml:space="preserve"><value>找不到 {0}。</value></data>
+  <data name="Counter_WindowSizeMissing" xml:space="preserve"><value>无法获取窗口大小。</value></data>
+</root>

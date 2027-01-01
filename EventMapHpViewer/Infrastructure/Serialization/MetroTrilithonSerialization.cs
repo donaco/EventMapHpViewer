@@ -8,7 +8,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Xaml;
-using Grabacr07.KanColleViewer.Controls.Globalization;
+using EventMapHpViewer.Globalization;
 
 namespace Kcv.EventMap.Settings
 {
